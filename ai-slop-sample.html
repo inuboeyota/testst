@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI slopデザイン見本</title>
+<meta name="claude:search" content="最近のAI生成っぽいWebデザインの見本。右下のトグルで、どこがAIっぽいかの解説を表示できる。生成り色の背景、明朝体の見出し、テラコッタの差し色、等幅の小見出し、細い罫線のカードで作った、架空のメモアプリMinamoのランディングページ。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500&display=swap">
+<style>
+/* 2026年ごろの「AIっぽい」定番を意図的に再現した見本 */
+:root{color-scheme:light;--bg:#faf7f0;--ink:#1f1d1a;--mut:#6e685e;--line:#e3dccf;--acc:#b9532f;--card:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Inter,"Noto Sans JP",sans-serif;overflow-x:clip}
+section{max-width:1120px;margin:auto;padding:96px 24px}
+h1,h2,h3,.serif{font-family:"Instrument Serif","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500;line-height:1.4;word-break:auto-phrase;text-wrap:balance}
+h2{font-size:clamp(28px,4.2vw,42px);margin:14px 0 18px;max-width:720px}
+h3{font-size:21px;margin:0 0 8px}
+p{margin:0;color:var(--mut)}
+em{font-style:normal;color:var(--acc)}
+.eye{font:500 12px/1.5 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--acc)}
+.txt{color:var(--ink);font-size:15px;text-decoration:none;border-bottom:1px solid var(--line);padding:8px 0}
+.txt:hover{border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.g3{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:48px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* 解説：見本と混ざらないよう、色も書体も変えている */
+.note{display:none;max-width:640px;margin:24px 0 0;padding:14px 18px;background:#ffe45c;color:#111;font:14px/1.75 "Noto Sans JP",sans-serif;text-align:left}
+.note b{display:block;font-size:15px}
+.on .note{display:block}
+#tg{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid #111;border-radius:99px;background:#fff;color:#111;font:500 14px "Noto Sans JP",sans-serif;cursor:pointer;box-shadow:0 4px 16px #0003}
+#tg i{width:36px;height:20px;border-radius:99px;background:#aaa;position:relative;transition:.2s}
+#tg i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+#tg[aria-checked=true] i{background:#111}#tg[aria-checked=true] i::after{left:18px}
+body{padding-bottom:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#faf7f0e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav div{max-width:1120px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:28px;font-size:14px}
+nav strong{font:500 25px/1.3 "Instrument Serif",serif;margin-right:auto}
+nav a:not(.btn){color:var(--mut);text-decoration:none}
+nav .btn{padding:8px 16px;font-size:14px}
+@media(max-width:640px){nav a:not(.btn){display:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;padding-block:88px 104px}
+.hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.35;margin:22px 0}
+.hero h1 span{display:block}
+.hero .lead{font-size:17px;max-width:30em}
+.cta{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:34px 0 22px}
+.dot{display:inline-flex;align-items:center;gap:9px;padding:5px 13px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mut);background:var(--card)}
+.dot i{width:7px;height:7px;border-radius:50%;background:#6b8f5e;box-shadow:0 0 0 4px #6b8f5e26}
+.small{font-size:13px}
+.memo{padding:0;box-shadow:0 24px 60px -28px #5b402a55}
+.memo header{display:flex;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);font:12px/1.6 "JetBrains Mono",monospace;color:var(--mut)}
+.memo>div{padding:24px 22px}
+.memo ul{margin:14px 0 22px;padding:0;list-style:none;font-size:14px}
+.memo li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
+.memo li span{color:var(--mut);font-size:13px;white-space:nowrap}
+.tip{border-left:2px solid var(--acc);background:#b9532f0f;padding:12px 16px;font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:48px;padding-block:56px 72px}}
+</style>
+<nav><div><strong>Minamo</strong><a href="#how">考え方</a><a href="#features">機能</a><a href="#price">料金</a><a class="btn" href="#price">はじめる</a></div></nav>
+
+<section class="hero">
+<div>
+<span class="dot"><i></i>早期アクセス受付中</span>
+<h1><span>考えごとに、</span><span><em>静かな</em>居場所を。</span></h1>
+<p class="lead">Minamoは、チームの思考を受けとめるノートです。書く。つながる。見つかる。ただそれだけのことを、ていねいに。</p>
+<div class="cta"><a class="btn" href="#price">無料ではじめる →</a><a class="txt" href="#how">考え方を読む</a></div>
+<p class="small">カード登録は不要。2分ではじめられます。</p>
+<aside class="note"><b>1. 生成り色＋明朝＋テラコッタ</b>紫グラデーションの次に増えた「上品なAIっぽさ」の定番の組み合わせです。サービスの内容から選んだ配色ではないので、どの業種のページでも同じ見た目になります。</aside>
+<aside class="note"><b>2. 一部だけ色を変えた見出し</b>「静かな」だけ色が違います。強調する理由があるからではなく、見栄えのための飾りです。この後の見出しでも、ほぼ毎回繰り返されます。</aside>
+</div>
+<div class="card memo">
+<header><span>weekly-sync.md</span><span>10:42</span></header>
+<div><h3>週次ミーティング</h3>
+<ul><li>新しい導線の方向性<span>決定</span></li><li>オンボーディングの見直し<span>進行中</span></li><li>次の四半期のテーマ<span>検討</span></li></ul>
+<div class="tip"><span class="eye">Minamo</span><br>3週間前のメモと、つながりがありそうです。</div></div>
+</div>
+</section>
+
+<style>
+.band{border-block:1px solid var(--line);background:#f4efe4}
+.rows{margin-top:44px;border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:80px 1fr 1.5fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rows h3{margin:0}
+@media(max-width:700px){.rows div{grid-template-columns:40px 1fr;gap:8px 12px}.rows p{grid-column:2}}
+</style>
+<div class="band" id="how"><section>
+<span class="eye">Our approach</span>
+<h2>足りないのは、ツールではなく、<em>余白</em>でした。</h2>
+<p style="max-width:38em">情報は増えつづけ、考える時間は減っていく。私たちは、その流れを少しだけゆるめたいと考えました。</p>
+<div class="rows">
+<div><span class="eye">01</span><h3>書くことに、集中する</h3><p>設定も、整理も、あとまわしでいい。開いた瞬間から、言葉だけに向きあえます。</p></div>
+<div><span class="eye">02</span><h3>つながりが、浮かびあがる</h3><p>散らばったメモの関係を、AIがそっと見つけます。主役は、あくまであなたの思考です。</p></div>
+<div><span class="eye">03</span><h3>必要なときに、そこにある</h3><p>探すのではなく、出会う。過去の気づきが、いまの仕事を支えます。</p></div>
+</div>
+<aside class="note"><b>3. 「AではなくB」構文</b>「足りないのは、ツールではなく、余白でした。」「探すのではなく、出会う。」。深いことを言っているようで、具体的な情報はありません。AIの文章にとても多い形です。</aside>
+<aside class="note"><b>4. 英字の小見出しと 01 / 02 / 03</b>OUR APPROACH のような等幅の英字ラベルと連番です。この3つに順番はないので、番号に意味はありません。</aside>
+</section></div>
+
+<style>
+.card svg{width:40px;height:40px;padding:9px;margin-bottom:20px;border-radius:9px;background:#b9532f14;color:var(--acc);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.g3 .card{transition:.2s}.g3 .card:hover{border-color:#b9532f80;transform:translateY(-2px)}
+.g3 .card p{font-size:15px}
+</style>
+<section id="features">
+<span class="eye">Features</span>
+<h2>控えめに、でも確かに。</h2>
+<p>毎日の仕事になじむ、ちょうどいい機能だけを。</p>
+<div class="g3">
+<div class="card"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><h3>すぐに書ける</h3><p>思いついたその瞬間を、逃さない。軽やかなエディタが、思考の速度に寄りそいます。</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><h3>意味で探せる</h3><p>正確な言葉を思い出せなくても大丈夫。文脈から、必要なメモを見つけます。</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>安心して預けられる</h3><p>あなたの言葉は、あなたのもの。プライバシーを、はじめから設計の中心に。</p></div>
+</div>
+<aside class="note"><b>5. 線アイコン＋同じ形のカード3枚</b>絵文字が線画のアイコンに変わっただけで、構成は以前のAIっぽいページと同じです。「寄りそう」「安心」と書かれていても、暗号化の有無や保存場所など、判断に必要なことは書かれていません。</aside>
+</section>
+
+<style>
+.quote{text-align:center;padding-block:40px 110px}
+.quote .serif{font-size:clamp(24px,3.6vw,36px);line-height:1.7;color:var(--ink);max-width:760px;margin:18px auto 22px}
+</style>
+<section class="quote">
+<span class="eye">Voice</span>
+<p class="serif">「会議が減ったわけではありません。<br>ただ、会議のあとが、<em>静かになりました。</em>」</p>
+<p class="small">プロダクトマネージャー（架空のコメント）</p>
+<aside class="note" style="margin-inline:auto"><b>6. うますぎる「お客様の声」</b>実際の利用者の感想にしては、決め台詞のように整いすぎています。誰の声か確かめられないものを本番に載せると、信用を失います。</aside>
+</section>
+
+<style>
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:820px;margin-top:44px}
+.two .serif{font-size:42px;color:var(--ink);margin:6px 0 12px}.two .serif small{font:14px Inter,"Noto Sans JP",sans-serif;color:var(--mut)}
+.two ul{list-style:none;padding:18px 0 0;margin:18px 0 24px;border-top:1px solid var(--line);font-size:15px}
+.two li::before{content:"✓";color:var(--acc);margin-right:10px}
+.two .sel{border-color:var(--acc)}
+</style>
+<div class="band" id="price"><section>
+<span class="eye">Pricing</span>
+<h2>シンプルな料金を、<em>誠実に。</em></h2>
+<div class="two">
+<div class="card"><h3>ひとりで</h3><p class="serif">¥0</p><p>まずは、自分のペースで。</p><ul><li>ノート無制限</li><li>意味検索</li><li>2台まで同期</li></ul><a class="txt" href="#end">はじめる →</a></div>
+<div class="card sel"><h3>チームで</h3><p class="serif">¥1,200 <small>/ 人・月</small></p><p>思考を、分かちあうために。</p><ul><li>「ひとりで」のすべて</li><li>共有スペース</li><li>つながりの提案</li></ul><a class="btn" href="#end">14日間試す</a></div>
+</div>
+<aside class="note"><b>7. 雰囲気だけの言葉</b>料金が「誠実」とはどういうことか、説明がありません。「静かに」「ていねいに」「そっと」も同じで、読み心地は良くても約束していることがありません。</aside>
+</section></div>
+
+<style>
+.end{text-align:center;padding-block:120px}
+.end h2{margin-inline:auto}.end p{margin-bottom:32px}
+footer{border-top:1px solid var(--line)}
+footer div{max-width:1120px;margin:auto;padding:26px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--mut)}
+</style>
+<section class="end" id="end">
+<h2>今日の考えごとを、<em>ひとつだけ。</em></h2>
+<p>そこから、はじめてみませんか。</p>
+<a class="btn" href="#top">無料ではじめる →</a>
+<aside class="note" style="margin:40px auto 0"><b>まとめ：AI slopとは</b>生成AIで手軽に作られた、整って見えるのに中身の薄いもののこと。このページも、最後まで読んで他のメモアプリとの違いが分かりません。問題はAIを使うことではなく、人が選ばず、確かめずにそのまま出すことです。</aside>
+</section>
+<footer><div><span>© 2026 Minamo — ていねいに、つくっています。</span><span>デザイン見本のための架空のサービスです</span></div></footer>
+<button id="tg" role="switch" aria-checked="false"><i></i>解説を見る</button>
+<script>
+{
+const t=document.getElementById('tg');
+t.onclick=()=>{
+  // 解説の分だけ高さが変わるので、見ていたセクションの位置を保つ
+  const s=[...document.querySelectorAll('section')].find(e=>e.getBoundingClientRect().bottom>120),y=s?.getBoundingClientRect().top;
+  t.setAttribute('aria-checked',document.body.classList.toggle('on'));
+  if(s)scrollBy({top:s.getBoundingClientRect().top-y,behavior:'instant'});
+};
+}
+</script>
+</body>
+</html>
